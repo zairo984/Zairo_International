@@ -4,6 +4,7 @@ import axios from "axios"
 import { User, Users, Briefcase, ChevronRight, Loader2 } from "lucide-react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import Image from "next/image"
 
 interface Employee {
   name: string
@@ -262,11 +263,14 @@ const Team = () => {
                     className="group  relative bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2"
                   >
                     {/* Image Container */}
-                    <div className="h-72 overflow-hidden">
-                      <img
+                    <div className="relative h-72 overflow-hidden">
+                      <Image
                         src={member.profilePic || "/placeholder.svg?height=300&width=300"}
                         alt={member.name}
-                        className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                        unoptimized
+                        className="object-cover object-center transition-transform duration-700 group-hover:scale-110"
                       />
 
                       {/* Gradient Overlay */}

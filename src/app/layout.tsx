@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -28,6 +29,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${manrope.variable} antialiased`}>
+        <Script
+          id="zairo-theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("zairo-hero-theme");var d=t!=="light";var r=document.documentElement;r.classList.remove("dark");r.classList.toggle("zairo-theme-dark",d);r.classList.toggle("zairo-theme-light",!d);r.dataset.zairoTheme=d?"dark":"light";}catch(e){}})();`,
+          }}
+        />
         <HeroThemeProvider>
           <Header />
           <Suspense fallback={null}>

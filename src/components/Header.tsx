@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
-import { List, X } from "@phosphor-icons/react";
+import { ArrowUpRight, List, X } from "@phosphor-icons/react";
 import logo from "@/images/logo1.webp";
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
 import { useHeroTheme } from "@/components/hero-theme-provider";
@@ -18,6 +18,7 @@ const navLinks = [
   { name: "Services", href: "#capabilities", type: "scroll" as const, sectionId: "capabilities" },
   { name: "Ventures", href: "#ventures", type: "scroll" as const, sectionId: "ventures" },
   { name: "Team", href: "#team", type: "scroll" as const, sectionId: "team" },
+  { name: "Careers", href: "/careers", type: "link" as const, hiring: true },
 ];
 
 export default function Header() {
@@ -141,22 +142,47 @@ export default function Header() {
                   );
                 }
 
+                const isHiring = "hiring" in link && link.hiring;
+
                 return (
                   <Link
                     key={link.name}
                     href={link.href}
-                    className={`group relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-300 ease-motion focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                    className={`group relative inline-flex items-center rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-300 ease-motion focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
                       active ? "text-white" : "text-white/75 hover:text-white"
                     }`}
                   >
-                    {link.name}
-                    <span
-                      className={`absolute inset-x-3.5 bottom-1 h-px bg-primary transition-transform duration-300 ease-motion ${
-                        active
-                          ? "scale-x-100"
-                          : "origin-left scale-x-0 group-hover:scale-x-100"
-                      }`}
-                    />
+                    {isHiring ? (
+                      <>
+                        <span className="relative">
+                          {link.name}
+                          <span
+                            className={`absolute inset-x-0 -bottom-0.5 h-px bg-primary transition-transform duration-300 ease-motion ${
+                              active
+                                ? "scale-x-100"
+                                : "origin-left scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                            }`}
+                          />
+                        </span>
+                        <ArrowUpRight
+                          className="ml-1 h-3.5 w-3.5 text-primary transition-transform duration-300 ease-motion group-hover:rotate-45 group-focus-visible:rotate-45"
+                          weight="bold"
+                          aria-hidden
+                        />
+                        <span className="sr-only"> — we are hiring</span>
+                      </>
+                    ) : (
+                      <>
+                        {link.name}
+                        <span
+                          className={`absolute inset-x-3.5 bottom-1 h-px bg-primary transition-transform duration-300 ease-motion ${
+                            active
+                              ? "scale-x-100"
+                              : "origin-left scale-x-0 group-hover:scale-x-100"
+                          }`}
+                        />
+                      </>
+                    )}
                   </Link>
                 );
               })}
@@ -257,11 +283,25 @@ export default function Header() {
                       <Link
                         href={link.href}
                         onClick={() => setIsMenuOpen(false)}
-                        className={`block rounded-xl px-3 py-3 text-lg font-medium transition-colors duration-300 ease-motion hover:bg-white/5 ${
-                          pathname === link.href ? "text-primary" : "text-white"
+                        className={`group inline-flex w-full items-center rounded-xl px-3 py-3 text-lg font-medium transition-colors duration-300 ease-motion hover:bg-white/5 ${
+                          (link.href === "/"
+                            ? pathname === "/"
+                            : pathname.startsWith(link.href))
+                            ? "text-primary"
+                            : "text-white"
                         }`}
                       >
                         {link.name}
+                        {"hiring" in link && link.hiring ? (
+                          <>
+                            <ArrowUpRight
+                              className="ml-auto h-4 w-4 shrink-0 text-primary transition-transform duration-300 ease-motion group-hover:rotate-45 group-focus-visible:rotate-45"
+                              weight="bold"
+                              aria-hidden
+                            />
+                            <span className="sr-only"> — we are hiring</span>
+                          </>
+                        ) : null}
                       </Link>
                     )}
                   </motion.div>
@@ -272,7 +312,7 @@ export default function Header() {
                 {isHome && themeMounted ? (
                   <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-3 py-3">
                     <span className="text-sm font-medium text-white/75">
-                      Hero look
+                      Theme
                     </span>
                     <AnimatedThemeToggler
                       theme={heroTheme}

@@ -55,7 +55,7 @@ export default function Services() {
       as="section"
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="scroll-mt-28 bg-[#F5F6F8] px-4 py-16 sm:px-6 sm:py-20 lg:py-28"
+      className="band-light scroll-mt-28 px-4 py-16 sm:px-6 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-6xl">
         <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
@@ -67,12 +67,12 @@ export default function Services() {
         >
           What do you need from us?
         </h2>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-[#475569] text-pretty">
+        <p className="band-muted-copy mt-3 max-w-2xl text-base leading-7 text-pretty">
           A home, a product in market, or software for your business. You start
           with Zairo. Open a venture when you want to see the work live.
         </p>
 
-        <div className="mt-10 overflow-hidden rounded-3xl border border-[#E6E8EC] bg-white lg:mt-14 lg:grid lg:grid-cols-12">
+        <div className="band-light-edge mt-10 overflow-hidden rounded-3xl border bg-white lg:mt-14 lg:grid lg:grid-cols-12">
           <div className="flex flex-col bg-navy text-white lg:col-span-4">
             <div className="relative aspect-[16/10] overflow-hidden">
               <Image
@@ -115,7 +115,7 @@ export default function Services() {
               return (
                 <li
                   key={service.name}
-                  className="border-b border-[#E6E8EC] px-6 py-7 last:border-b-0 sm:px-8 sm:py-8"
+                  className="band-light-edge border-b px-6 py-7 last:border-b-0 sm:px-8 sm:py-8"
                 >
                   <div className="flex items-start gap-4">
                     <span className="pt-1 text-[11px] font-semibold tracking-[0.16em] text-primary">
@@ -130,15 +130,15 @@ export default function Services() {
                         />
                         {service.name}
                       </h3>
-                      <p className="mt-2 max-w-xl text-sm leading-6 text-[#475569] text-pretty sm:text-base sm:leading-7">
+                      <p className="band-muted-copy mt-2 max-w-xl text-sm leading-6 text-pretty sm:text-base sm:leading-7">
                         {service.line}
                       </p>
                       <p className="mt-4 text-sm leading-6 text-navy">
-                        <span className="text-[#475569]">See it live on </span>
+                        <span className="band-muted-copy">See it live on </span>
                         {service.seenIn.map((link, index) => (
                           <span key={link.name}>
                             {index > 0 ? (
-                              <span className="text-[#475569]"> and </span>
+                              <span className="band-muted-copy"> and </span>
                             ) : null}
                             <a
                               href={link.href}
@@ -151,7 +151,7 @@ export default function Services() {
                             </a>
                           </span>
                         ))}
-                        <span className="text-[#475569]">.</span>
+                        <span className="band-muted-copy">.</span>
                       </p>
                     </div>
                   </div>

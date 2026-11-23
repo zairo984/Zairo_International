@@ -175,9 +175,9 @@ const REVIEWS: GlobeTestimonial[] = [
 ];
 
 /**
- * Same navy band as FeaturedProjects (`#070f18`).
- * `dark` scopes shadcn tokens so globe, cards, and copy match that section.
- * Chart-4 amber keeps rating stars readable (global chart-4 is steel-white).
+ * Dark navy band (same family as FeaturedProjects).
+ * Local `dark` scopes shadcn tokens for the globe; hero theme only
+ * nudges band depth via `.band-dark` / wash.
  */
 const SECTION_STYLE = {
   ["--background" as string]: "210 58% 6%",
@@ -192,7 +192,7 @@ export default function TestimonialsGlobe() {
   return (
     <div
       id="voices"
-      className="dark scroll-mt-28 bg-[#070f18] text-white"
+      className="band-dark band-dark-wash dark scroll-mt-28 text-white"
       style={SECTION_STYLE}
     >
       <TestimonialGlobe
@@ -201,7 +201,7 @@ export default function TestimonialsGlobe() {
         caption="Mostly India and Greece — operators and founders who built with Zairo."
         autoplay
         interval={3000}
-        className="bg-background"
+        className="bg-transparent"
         action={
           <Link
             href="/contact"

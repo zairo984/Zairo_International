@@ -47,50 +47,34 @@ export default function AnimatedWaveFooter() {
         aria-hidden
       />
 
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
         <div
-          className="absolute bottom-0 flex h-[420px] w-[3600px] animate-wave"
+          className="absolute bottom-0 left-0 h-[420px] w-[200%] animate-wave"
           style={{ color: "#D33333" }}
         >
+          {/* One SVG, two periods, stretch full width — no letterbox seam */}
           <svg
-            className="h-full w-[1800px] shrink-0"
-            viewBox="0 0 1800 500"
+            className="block h-full w-full"
+            viewBox="0 0 2400 500"
+            preserveAspectRatio="none"
             xmlns="http://www.w3.org/2000/svg"
-            aria-hidden
           >
             <path
-              d="M0 250C200 150 400 50 600 100C800 150 1000 350 1200 300C1400 250 1600 150 1800 250V500H0V250Z"
+              d="M0 280 C100 280 140 190 260 190 C380 190 410 265 500 280 C580 295 620 340 720 340 C820 340 850 245 940 235 C1020 225 1100 270 1200 280 C1300 280 1340 190 1460 190 C1580 190 1610 265 1700 280 C1780 295 1820 340 1920 340 C2020 340 2050 245 2140 235 C2220 225 2300 270 2400 280 V500 H0 Z"
               fill="currentColor"
-              className="opacity-15"
+              opacity="0.15"
             />
             <path
-              d="M0 250C200 200 400 100 600 150C800 200 1000 350 1200 300C1400 250 1600 200 1800 250V500H0V250Z"
+              d="M0 300 C100 300 150 220 270 220 C380 220 420 285 510 298 C590 310 630 340 730 340 C820 340 860 260 940 255 C1020 250 1100 290 1200 300 C1300 300 1350 220 1470 220 C1580 220 1620 285 1710 298 C1790 310 1830 340 1930 340 C2020 340 2060 260 2140 255 C2220 250 2300 290 2400 300 V500 H0 Z"
               fill="currentColor"
-              className="opacity-25"
-            />
-          </svg>
-          <svg
-            className="h-full w-[1800px] shrink-0"
-            viewBox="0 0 1800 500"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden
-          >
-            <path
-              d="M0 250C200 150 400 50 600 100C800 150 1000 350 1200 300C1400 250 1600 150 1800 250V500H0V250Z"
-              fill="currentColor"
-              className="opacity-15"
-            />
-            <path
-              d="M0 250C200 200 400 100 600 150C800 200 1000 350 1200 300C1400 250 1600 200 1800 250V500H0V250Z"
-              fill="currentColor"
-              className="opacity-25"
+              opacity="0.25"
             />
           </svg>
         </div>
       </div>
 
       <div className="container relative z-10 mx-auto px-4 md:px-6">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 lg:grid-cols-4">
           <div>
             <Link href="/" className="mb-4 inline-block">
               <Image
@@ -139,6 +123,7 @@ export default function AnimatedWaveFooter() {
             </form>
           </div>
 
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:contents">
           <div>
             <h3 className="title-1 mb-4">Navigate</h3>
             <nav className="space-y-2">
@@ -199,30 +184,34 @@ export default function AnimatedWaveFooter() {
             </nav>
           </div>
 
-          <div>
-            <h3 className="title-1 mb-4">Contact</h3>
-            <address className="body-6 space-y-2 not-italic text-white/70">
-              <p>117/N/70 3rd Floor, Kakadeo,</p>
-              <p>Kanpur, India</p>
-              <p>
-                <a
-                  href="tel:+919519803665"
-                  className="transition-opacity duration-300 ease-motion hover:text-white"
-                >
-                  Phone: (+91) 95198 03665
-                </a>
-              </p>
-              <p>
-                <a
-                  href="mailto:info@zairointl.com"
-                  className="transition-opacity duration-300 ease-motion hover:text-white"
-                >
-                  Email: info@zairointl.com
-                </a>
-              </p>
-            </address>
-            <div className="mt-6">
-              <h4 className="title-4 mb-3">Follow Zairo</h4>
+          <div className="col-span-2 grid grid-cols-2 gap-8 sm:col-span-1 sm:block lg:col-span-1">
+            <div>
+              <h3 className="title-1 mb-4">Contact</h3>
+              <address className="body-6 space-y-2 not-italic text-white/70">
+                <p>117/N/70 3rd Floor, Kakadeo,</p>
+                <p>Kanpur, India</p>
+                <p>
+                  <a
+                    href="tel:+919519803665"
+                    className="transition-opacity duration-300 ease-motion hover:text-white"
+                  >
+                    Phone: (+91) 95198 03665
+                  </a>
+                </p>
+                <p>
+                  <a
+                    href="mailto:info@zairointl.com"
+                    className="transition-opacity duration-300 ease-motion hover:text-white"
+                  >
+                    Email: info@zairointl.com
+                  </a>
+                </p>
+              </address>
+            </div>
+            <div className="sm:mt-6">
+              <h4 className="title-4 mb-3">
+                Follow Zairo International
+              </h4>
               <div className="flex space-x-2">
                 <Button
                   asChild
@@ -271,6 +260,7 @@ export default function AnimatedWaveFooter() {
                 </Button>
               </div>
             </div>
+          </div>
           </div>
         </div>
 

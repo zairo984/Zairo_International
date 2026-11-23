@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { uploadToBunny } from "@/lib/bunny";
 import {
+  getJobs,
   getOfficeAddresses,
+  isTechRole,
   resolveOfficeAddressId,
   submitJobApplication,
 } from "@/lib/careers";
@@ -39,12 +41,16 @@ function validateOptionalLinks(input: {
   github: string;
   instagram: string;
   xProfile: string;
+  githubRequired?: boolean;
 }) {
   if (input.linkedin && !/linkedin\.com/i.test(input.linkedin)) {
     return "LinkedIn URL must include linkedin.com";
   }
   if (input.portfolio && !/^https?:\/\//i.test(input.portfolio)) {
     return "Portfolio URL must start with http:// or https://";
+  }
+  if (input.githubRequired && !input.github) {
+    return "GitHub URL is required for this role.";
   }
   if (input.github && !/github\.com\//i.test(input.github)) {
     return "GitHub URL must include github.com/";
@@ -178,12 +184,24 @@ export async function POST(req: Request) {
       );
     }
 
+    let githubRequired = false;
+    if (jobOpeningId) {
+      try {
+        const jobs = await getJobs();
+        const opening = jobs.find((job) => job._id === jobOpeningId);
+        githubRequired = opening ? isTechRole(opening) : false;
+      } catch {
+        githubRequired = false;
+      }
+    }
+
     const linkError = validateOptionalLinks({
       linkedin: linkedinRaw,
       portfolio: portfolioRaw,
       github,
       instagram,
       xProfile,
+      githubRequired,
     });
     if (linkError) {
       return NextResponse.json({ error: linkError }, { status: 400 });

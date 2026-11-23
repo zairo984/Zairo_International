@@ -34,7 +34,7 @@ export default function About() {
       as="section"
       id="company"
       aria-labelledby="company-heading"
-      className="scroll-mt-28 bg-white px-4 py-12 sm:px-6 sm:py-16"
+      className="band-light-pure scroll-mt-28 px-4 py-12 sm:px-6 sm:py-16"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
         <motion.div

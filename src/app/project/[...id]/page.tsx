@@ -1,6 +1,7 @@
 "use client"
 
 import axios from "axios"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Mail, Phone, ArrowLeft, Building, Clock, ExternalLink } from "lucide-react"
@@ -156,11 +157,16 @@ const Project = () => {
               transition={{ delay: 0.2, duration: 0.5 }}
               className="overflow-hidden rounded-2xl shadow-xl bg-white dark:bg-black/20 p-6"
             >
-              <img
-                src={project.logo || "/placeholder.svg"}
-                alt={project.name}
-                className="w-full max-h-[500px] object-contain rounded-lg"
-              />
+              <div className="relative h-[500px] w-full">
+                <Image
+                  src={project.logo || "/placeholder.svg"}
+                  alt={project.name}
+                  fill
+                  sizes="100vw"
+                  unoptimized
+                  className="rounded-lg object-contain"
+                />
+              </div>
             </motion.div>
           )}
 

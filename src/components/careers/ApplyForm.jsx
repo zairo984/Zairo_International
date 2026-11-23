@@ -17,6 +17,7 @@ import {
   Upload,
   User,
 } from "lucide-react";
+import { isTechRole } from "@/lib/careers";
 
 const STEPS = [
   {
@@ -404,6 +405,7 @@ export default function ApplyForm({ job }) {
   const roleLabel = job.positionName || job.title;
   const departmentLabel = job.departmentName || "General";
   const jobLocation = job.location || "";
+  const githubRequired = isTechRole(job);
   const showOtherCollege = values.college === "Other";
 
   function updateField(event) {
@@ -515,6 +517,9 @@ export default function ApplyForm({ job }) {
         !/^https?:\/\//i.test(values.portfolio.trim())
       ) {
         return "Portfolio URL must start with http:// or https://";
+      }
+      if (githubRequired && !values.github.trim()) {
+        return "GitHub URL is required for this role.";
       }
       if (values.github.trim() && !/github\.com\//i.test(values.github)) {
         return "GitHub URL must include github.com/";
@@ -889,7 +894,7 @@ export default function ApplyForm({ job }) {
               <div className="space-y-2">
                 <label className={labelClass}>
                   <LinkedInIcon />
-                  LinkedIn Profile
+                  LinkedIn
                 </label>
                 <input
                   type="text"
@@ -906,6 +911,13 @@ export default function ApplyForm({ job }) {
                 <label htmlFor="github" className={labelClass}>
                   <GitHubIcon />
                   GitHub
+                  {githubRequired ? (
+                    <span className="text-destructive">*</span>
+                  ) : (
+                    <span className="font-normal text-muted-foreground">
+                      (optional)
+                    </span>
+                  )}
                 </label>
                 <input
                   id="github"
@@ -916,6 +928,8 @@ export default function ApplyForm({ job }) {
                   value={values.github}
                   onChange={updateField}
                   placeholder="github.com/yourname"
+                  required={githubRequired}
+                  aria-required={githubRequired}
                   className={fieldClass}
                 />
               </div>
@@ -924,6 +938,9 @@ export default function ApplyForm({ job }) {
                 <label className={labelClass}>
                   <PortfolioIcon />
                   Portfolio URL
+                  <span className="font-normal text-muted-foreground">
+                    (optional)
+                  </span>
                 </label>
                 <input
                   type="text"
@@ -940,6 +957,9 @@ export default function ApplyForm({ job }) {
                 <label htmlFor="instagram" className={labelClass}>
                   <InstagramIcon />
                   Instagram
+                  <span className="font-normal text-muted-foreground">
+                    (optional)
+                  </span>
                 </label>
                 <input
                   id="instagram"
@@ -958,6 +978,9 @@ export default function ApplyForm({ job }) {
                 <label htmlFor="x-profile" className={labelClass}>
                   <XIcon />
                   X
+                  <span className="font-normal text-muted-foreground">
+                    (optional)
+                  </span>
                 </label>
                 <input
                   id="x-profile"

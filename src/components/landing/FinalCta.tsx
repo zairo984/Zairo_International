@@ -15,7 +15,7 @@ export default function FinalCta() {
       as="section"
       id="cta"
       aria-labelledby="cta-heading"
-      className="scroll-mt-28 bg-[#F5F6F8] px-4 py-10 sm:px-6 sm:py-12"
+      className="band-light scroll-mt-28 px-4 py-10 sm:px-6 sm:py-12"
     >
       <motion.div
         className="relative mx-auto w-full max-w-[1100px] overflow-hidden rounded-2xl bg-[#101010] px-5 py-7 pl-8 sm:rounded-3xl sm:px-8 sm:py-8 sm:pl-14 lg:px-10 lg:pl-16"

@@ -5,6 +5,7 @@ import WarehouseSharpIcon from "@mui/icons-material/WarehouseSharp";
 import QueryStatsIcon from "@mui/icons-material/QueryStats";
 import ComputerIcon from "@mui/icons-material/Computer";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import Image from "next/image";
 import shape3 from "@/images/shape-3.png";
 
 
@@ -154,8 +155,8 @@ const Expertise = () => {
 
 			{/* Bottom shape with improved animation */}
 			<div className="absolute bottom-0 left-0 w-full overflow-hidden">
-				<img
-					src={shape3.src || "/placeholder.svg"}
+				<Image
+					src={shape3}
 					alt="Decorative shape"
 					className="w-full max-w-3xl opacity-10 animate-pulse"
 					style={{

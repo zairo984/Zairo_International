@@ -68,7 +68,7 @@ export default function Team() {
   if (!loading && !error && members.length === 0) return null;
 
   return (
-    <ScrollReveal as="div" className="scroll-mt-28 bg-white">
+    <ScrollReveal as="div" className="band-light-pure scroll-mt-28">
       {loading ? (
         <section
           id="team"
@@ -102,7 +102,7 @@ export default function Team() {
           heading="People behind the brand"
           caption="Brush along the rail to meet someone. Click a badge to flip it."
           autoplay
-          className="scroll-mt-28 bg-white"
+          className="band-light-pure scroll-mt-28"
           action={
             <Link
               href="/careers"

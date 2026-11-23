@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import axios from "axios"
 // import { formatDistance } from 'date-fns';
 import { Calendar, Clock, ArrowRight, Plus } from "lucide-react"
+import Image from "next/image"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 
@@ -110,10 +111,13 @@ const Blogs = () => {
               >
                 {/* Blog Image with overlay */}
                 <div className="relative overflow-hidden h-52">
-                  <img
+                  <Image
                     src={blog.banner || "/placeholder.svg"}
                     alt={blog.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    unoptimized
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 

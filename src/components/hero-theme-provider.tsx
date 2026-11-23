@@ -21,20 +21,31 @@ type HeroThemeContextValue = {
 
 const HeroThemeContext = createContext<HeroThemeContextValue | null>(null);
 
+/** Site sections keep light/dark band rhythm; only mild tint classes flip. */
+function applyDomTheme(theme: HeroTheme) {
+  const root = document.documentElement;
+  root.classList.remove("dark");
+  root.classList.toggle("zairo-theme-dark", theme === "dark");
+  root.classList.toggle("zairo-theme-light", theme === "light");
+  root.dataset.zairoTheme = theme;
+}
+
 export function HeroThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<HeroTheme>("dark");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Keep site tokens on light brand palette; only the hero swaps look.
-    document.documentElement.classList.remove("dark");
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "light" || saved === "dark") setThemeState(saved);
+    const next: HeroTheme =
+      saved === "light" || saved === "dark" ? saved : "dark";
+    setThemeState(next);
+    applyDomTheme(next);
     setMounted(true);
   }, []);
 
   const setTheme = useCallback((next: HeroTheme) => {
     setThemeState(next);
+    applyDomTheme(next);
     window.localStorage.setItem(STORAGE_KEY, next);
   }, []);
 

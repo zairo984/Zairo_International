@@ -294,29 +294,29 @@ button.btn:hover {
   }
 
   .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --background: 210 45% 4%;
+    --foreground: 210 20% 96%;
+    --card: 210 35% 7%;
+    --card-foreground: 210 20% 96%;
+    --popover: 210 35% 7%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 355 86% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 22% 12%;
+    --secondary-foreground: 210 20% 96%;
+    --muted: 210 18% 12%;
+    --muted-foreground: 215 12% 68%;
+    --accent: 355 40% 14%;
+    --accent-foreground: 355 86% 72%;
+    --destructive: 0 62.8% 40%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
+    --border: 210 16% 18%;
+    --input: 210 16% 18%;
+    --ring: 355 86% 46%;
     --chart-1: 355 70% 55%;
     --chart-2: 210 55% 52%;
     --chart-3: 355 70% 55%;
-    --chart-4: 210 55% 52%;
+    --chart-4: 38 85% 55%;
     --chart-5: 355 70% 55%;
 
     --color-background: hsl(var(--background));
@@ -351,6 +351,121 @@ button.btn:hover {
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /*
+   * Home band rhythm stays light / dark / light / dark.
+   * Hero theme only nudges tint + a soft wash — not a full invert.
+   */
+  .band-light,
+  .band-light-pure,
+  .band-dark {
+    transition:
+      background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .band-light {
+    background-color: #f5f6f8;
+  }
+
+  .band-light-pure {
+    background-color: #ffffff;
+  }
+
+  .band-dark {
+    background-color: #070f18;
+    color: #ffffff;
+  }
+
+  html.zairo-theme-light .band-light {
+    background-color: #f5f6f8;
+  }
+
+  html.zairo-theme-light .band-light-pure {
+    background-color: #ffffff;
+  }
+
+  html.zairo-theme-light .band-dark {
+    background-color: #070f18;
+  }
+
+  html.zairo-theme-dark .band-light {
+    background-color: #e8ebf0;
+  }
+
+  html.zairo-theme-dark .band-light-pure {
+    background-color: #f3f5f7;
+  }
+
+  html.zairo-theme-dark .band-dark {
+    background-color: #050b12;
+  }
+
+  .band-dark-wash {
+    position: relative;
+  }
+
+  .band-dark-wash::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    background:
+      radial-gradient(
+        ellipse at 18% 12%,
+        rgba(220, 16, 29, 0.22),
+        transparent 42%
+      ),
+      radial-gradient(
+        ellipse at 88% 78%,
+        rgba(30, 80, 140, 0.14),
+        transparent 46%
+      );
+  }
+
+  html.zairo-theme-dark .band-dark-wash::before {
+    opacity: 1;
+  }
+
+  .band-dark-wash > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .band-light-edge {
+    transition: border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    border-color: #e6e8ec;
+  }
+
+  html.zairo-theme-dark .band-light-edge {
+    border-color: #d5dae2;
+  }
+
+  .band-muted-copy {
+    transition: color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    color: #475569;
+  }
+
+  html.zairo-theme-dark .band-muted-copy {
+    color: #3f4f63;
+  }
+
+  .band-soft-copy {
+    transition: color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  html.zairo-theme-dark .band-dark .band-soft-copy {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  html.zairo-theme-light .band-dark .band-soft-copy {
+    color: rgba(255, 255, 255, 0.65);
   }
 
   @keyframes hero-ken {

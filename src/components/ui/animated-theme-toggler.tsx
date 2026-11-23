@@ -234,8 +234,7 @@ export const AnimatedThemeToggler = ({
     const applyTheme = () => {
       const newTheme = !isDark
       if (isControlled) {
-        // Controlled: parent owns visuals (e.g. hero light/dark). Do not flip
-        // document `.dark` — keeps site color tokens unchanged.
+        // Parent owns persistence + DOM class (HeroThemeProvider).
         onThemeChange?.(newTheme ? "dark" : "light")
       } else {
         document.documentElement.classList.toggle("dark")

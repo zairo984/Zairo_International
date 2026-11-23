@@ -9,6 +9,7 @@ import { Card} from "./ui/card"
 import { ArrowUpRight } from "lucide-react"
 import { Badge } from "./ui/badge"
 import { cn } from "@/lib/utils"
+import Image from "next/image"
 import { useEffect, useState } from "react"
 import axios from "axios"
 // import { CardHeader } from "@mui/material";
@@ -87,10 +88,13 @@ const Projects = () => {
               <a onClick={()=>window.location.href=`/project/${project._id}`} className="block h-full">
                 <div className="relative overflow-hidden aspect-video bg-gray-100">
                   {/* Project Image with hover zoom effect */}
-                  <img
+                  <Image
                     src={project.logo || "/placeholder.svg"}
                     alt={project.name}
-                    className="w-full h-full object-contain p-6 transition-transform duration-700 transform group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    unoptimized
+                    className="object-contain p-6 transition-transform duration-700 transform group-hover:scale-105"
                   />
 
                   {/* Gradient overlay on hover */}

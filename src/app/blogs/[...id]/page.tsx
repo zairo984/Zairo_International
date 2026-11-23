@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 // import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import axios from "axios";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 const BlogDetail = () => {
@@ -55,7 +56,16 @@ const BlogDetail = () => {
             <h1 className="text-4xl font-bold mb-4">{blog.title}</h1>
             
             {/* Blog Banner Image */}
-            <img src={blog.banner} alt={blog.title} className="w-full max-h-[400px] object-cover rounded-lg shadow-md mb-6" />
+            <div className="relative mb-6 h-[400px] w-full overflow-hidden rounded-lg shadow-md">
+              <Image
+                src={blog.banner}
+                alt={blog.title}
+                fill
+                sizes="100vw"
+                unoptimized
+                className="object-cover"
+              />
+            </div>
             
             {/* Blog Main Text */}
             <p className="text-lg text-gray-700 mb-4">{blog.maintext}</p>

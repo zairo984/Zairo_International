@@ -12,6 +12,7 @@ import meeting2 from "@/images/meeting2.jpg"
 import shape1 from "@/images/shape-1.png"
 import shape2 from "@/images/shape-2.png"
 import type { Swiper as SwiperType } from "swiper"
+import Image, { type StaticImageData } from "next/image"
 import { useState, useEffect, useRef } from "react"
 import { ChevronRight, ChevronLeft, ArrowRight } from "lucide-react"
 
@@ -51,10 +52,16 @@ const Slider = () => {
     }
   }, [])
 
-  const slides = [
+  const slides: {
+    id: number
+    image: StaticImageData
+    bigText: string
+    smallText: string
+    description: string
+  }[] = [
     {
       id: 1,
-      image: meeting1.src,
+      image: meeting1,
       bigText: "We are Zairo",
       smallText: "Team with Big Talents",
       description:
@@ -62,7 +69,7 @@ const Slider = () => {
     },
     {
       id: 2,
-      image: meeting2.src,
+      image: meeting2,
       bigText: "We are the best",
       smallText: "Company in the world",
       description:
@@ -116,18 +123,21 @@ const Slider = () => {
             <div className="relative w-full h-full">
               {/* Full-screen image with zoom effect */}
               <div className="absolute inset-0 w-full h-full overflow-hidden">
-                <img
-                  className={`w-full h-full object-cover transition-transform duration-[8000ms] ease-in-out ${
+                <Image
+                  className={`object-cover transition-transform duration-[8000ms] ease-in-out ${
                     activeIndex === index ? "scale-110" : "scale-100"
                   } filter brightness-[0.4]`}
-                  src={slide.image || "/placeholder.svg"}
+                  src={slide.image}
                   alt={`${slide.bigText} - ${slide.smallText}`}
+                  fill
+                  sizes="100vw"
+                  priority={index === 0}
                 />
               </div>
 
               {/* Animated shape1 image */}
-              <img
-                src={shape1.src || "/placeholder.svg"}
+              <Image
+                src={shape1}
                 alt="Decorative shape"
                 className={`absolute top-0 left-0 transition-all duration-1000 ease-in-out hidden md:block z-[3] ${
                   isShapeVisible && activeIndex === index
@@ -212,8 +222,8 @@ const Slider = () => {
               </div>
 
               {/* Animated shape2 image with floating animation */}
-              <img
-                src={shape2.src || "/placeholder.svg"}
+              <Image
+                src={shape2}
                 alt="Decorative shape"
                 className={`absolute bottom-8 right-0 animate-float-bob-x transition-all duration-1000 delay-300 z-[3] ${
                   isShapeVisible && activeIndex === index
