@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -9,10 +9,12 @@ import { HeroThemeProvider } from "@/components/hero-theme-provider";
 import { Suspense } from "react";
 import ZairoLoader from "@/components/loader";
 
-const manrope = Manrope({
+// Local file — avoids Turbopack next/font/google flake on extensionless gstatic URLs.
+const manrope = localFont({
+  src: "../fonts/Manrope-Variable.ttf",
   variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {

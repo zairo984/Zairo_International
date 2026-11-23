@@ -6,30 +6,39 @@ import {
   TestimonialGlobe,
   type GlobeTestimonial,
 } from "@/components/ui/testimonial-globe";
+import ananya from "@/images/reviews/review-ananya.jpg";
+import rohan from "@/images/reviews/review-rohan.jpg";
+import priya from "@/images/reviews/review-priya.jpg";
+import karthik from "@/images/reviews/review-karthik.jpg";
+import lakshmi from "@/images/reviews/review-lakshmi.jpg";
+import amit from "@/images/reviews/review-amit.jpg";
+import nikos from "@/images/reviews/review-nikos.jpg";
+import eleni from "@/images/reviews/review-eleni.jpg";
+import dimitris from "@/images/reviews/review-dimitris.jpg";
+import layla from "@/images/reviews/review-layla.jpg";
 
-// Mix: ~60% India, ~30% Greece, ~10% other. Coordinates real. Portraits: Unsplash.
+// Mix: ~60% India, ~30% Greece, ~10% other. Coordinates real. Portraits: local.
 const REVIEWS: GlobeTestimonial[] = [
   // India (6)
   {
     id: "mumbai",
     quote:
-      "The reports are clear enough to share with leadership as they are. That alone saves my team hours every month.",
+      "Tech Tunes rebuilt our product site and analytics stack in one sprint. Board updates now pull from the same dashboard our ops team uses daily.",
     name: "Ananya Iyer",
-    role: "Head of Data",
+    role: "Head of Product Operations",
     company: "Monsoon Analytics",
     city: "Mumbai",
     country: "IN",
     lat: 19.08,
     lng: 72.88,
-    image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&h=200&q=80",
+    image: ananya.src,
     rating: 5,
     tone: 1,
   },
   {
     id: "delhi",
     quote:
-      "Zairo built our brand system and launch path like they owned the outcome. No agency hand-off gaps.",
+      "We needed a brand system that survived investor decks and live campaigns. Zairo set the rules once — design and launch stopped drifting apart.",
     name: "Rohan Mehta",
     role: "Founder",
     company: "Northgate Ventures",
@@ -37,15 +46,14 @@ const REVIEWS: GlobeTestimonial[] = [
     country: "IN",
     lat: 28.61,
     lng: 77.21,
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=80",
+    image: rohan.src,
     rating: 5,
     tone: 2,
   },
   {
     id: "bengaluru",
     quote:
-      "Two engineers had our product surface live within a week. Cleanest integration we shipped this year.",
+      "Their engineers treated our API surface like production from day one. We shipped a clean buyer flow without the usual hand-off rework.",
     name: "Priya Nair",
     role: "CTO",
     company: "Cedar Labs",
@@ -53,15 +61,14 @@ const REVIEWS: GlobeTestimonial[] = [
     country: "IN",
     lat: 12.97,
     lng: 77.59,
-    image:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&h=200&q=80",
-    rating: 5,
+    image: priya.src,
+    rating: 4,
     tone: 3,
   },
   {
     id: "hyderabad",
     quote:
-      "Marketing craft showed up in week one. Customers noticed faster replies before we announced anything.",
+      "Silken Knot-level retail polish, applied to our catalog. Conversion rose after they fixed the PDP path — not after another ad spend cycle.",
     name: "Karthik Reddy",
     role: "Growth Lead",
     company: "Deccan Commerce",
@@ -69,31 +76,29 @@ const REVIEWS: GlobeTestimonial[] = [
     country: "IN",
     lat: 17.39,
     lng: 78.49,
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&h=200&q=80",
+    image: karthik.src,
     rating: 4,
     tone: 5,
   },
   {
     id: "chennai",
     quote:
-      "Onboarding a new client used to mean a week of calls. Most are set up before our first meeting now.",
+      "Client onboarding used to burn a full week of calls. With their playbooks live, most accounts are configured before the kickoff meeting.",
     name: "Lakshmi Krishnan",
-    role: "Client Success Director",
+    role: "Director of Client Success",
     company: "Bayfront Soft",
     city: "Chennai",
     country: "IN",
     lat: 13.08,
     lng: 80.27,
-    image:
-      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&h=200&q=80",
+    image: lakshmi.src,
     rating: 5,
     tone: 1,
   },
   {
     id: "kanpur",
     quote:
-      "Local partner that thinks like a product company. Our storefront finally matches the brand we wanted.",
+      "We asked for a storefront that matched how we sell in person. What we got was commerce ops we can run without calling an agency every week.",
     name: "Amit Saxena",
     role: "Managing Director",
     company: "Ganges Retail",
@@ -101,16 +106,15 @@ const REVIEWS: GlobeTestimonial[] = [
     country: "IN",
     lat: 26.45,
     lng: 80.33,
-    image:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&h=200&q=80",
-    rating: 5,
+    image: amit.src,
+    rating: 4,
     tone: 2,
   },
   // Greece (3)
   {
     id: "athens",
     quote:
-      "Housing discovery for buyers and Golden Visa journeys finally sits on one clear product. Guests and agents both get it.",
+      "Housing Saga finally put Golden Visa inquiries and residential listings on one workflow. Agents stop juggling three tools for a single buyer.",
     name: "Nikos Papadopoulos",
     role: "Operations Director",
     company: "Aegean Homes",
@@ -118,15 +122,14 @@ const REVIEWS: GlobeTestimonial[] = [
     country: "GR",
     lat: 37.98,
     lng: 23.73,
-    image:
-      "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=200&h=200&q=80",
+    image: nikos.src,
     rating: 5,
     tone: 3,
   },
   {
     id: "thessaloniki",
     quote:
-      "Holiday stays and monthly rentals needed a real platform, not a brochure site. Zairo delivered both.",
+      "Vacation Saga gave us short stays and monthly rentals under one booking path. Guests understand the offer; we stopped explaining the site.",
     name: "Eleni Kostas",
     role: "Founder",
     company: "Thermaikos Stays",
@@ -134,15 +137,14 @@ const REVIEWS: GlobeTestimonial[] = [
     country: "GR",
     lat: 40.64,
     lng: 22.94,
-    image:
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&h=200&q=80",
+    image: eleni.src,
     rating: 5,
     tone: 5,
   },
   {
     id: "heraklion",
     quote:
-      "Property listings across islands stayed in sync for the first time. Support answers quickly, day or night.",
+      "Island inventory stayed out of sync for years. After the Housing Saga rollout, listings update once and show correctly across our agents.",
     name: "Dimitris Antonis",
     role: "COO",
     company: "Cretan Residence",
@@ -150,8 +152,7 @@ const REVIEWS: GlobeTestimonial[] = [
     country: "GR",
     lat: 35.34,
     lng: 25.13,
-    image:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&h=200&q=80",
+    image: dimitris.src,
     rating: 4,
     tone: 1,
   },
@@ -159,7 +160,7 @@ const REVIEWS: GlobeTestimonial[] = [
   {
     id: "dubai",
     quote:
-      "Cross-border ops finally share one dashboard. Zairo treated our brand like one of their own ventures.",
+      "Cross-border teams finally share one operating view. Zairo built the layer we needed without forcing us into a generic SaaS template.",
     name: "Layla Rahman",
     role: "COO",
     company: "Gulf Residence",
@@ -167,8 +168,7 @@ const REVIEWS: GlobeTestimonial[] = [
     country: "AE",
     lat: 25.2,
     lng: 55.27,
-    image:
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&h=200&q=80",
+    image: layla.src,
     rating: 5,
     tone: 2,
   },
@@ -197,8 +197,8 @@ export default function TestimonialsGlobe() {
     >
       <TestimonialGlobe
         items={REVIEWS}
-        heading="Partners across markets, in their own words."
-        caption="Mostly India and Greece — operators and founders who built with Zairo."
+        heading="Operators who shipped with Zairo."
+        caption="India, Greece, and the Gulf — product, property, and growth teams on the work, not the pitch."
         autoplay
         interval={3000}
         className="bg-transparent"
