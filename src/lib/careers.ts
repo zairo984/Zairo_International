@@ -22,17 +22,10 @@ export type JobOpening = {
   isPublished: boolean;
 };
 
-/** True when title/position/department looks like a tech engineering role. */
-export function isTechRole(job: {
-  title?: string | null;
-  positionName?: string | null;
-  departmentName?: string | null;
-}): boolean {
-  const haystack = [job.title, job.positionName, job.departmentName]
-    .filter(Boolean)
-    .join(" ");
-  return /developer|engineer|software|frontend|front[\s-]?end|backend|back[\s-]?end|fullstack|full[\s-]?stack|devops|sde\b|swe\b|programmer|coding|technology|engineering|\bit\b|development|mobile|ios|android|data\s*scien|machine\s*learning|\bml\b|react|node\.?js/i.test(
-    haystack,
+/** True when the job belongs to the Software Engineering department. */
+export function isTechRole(job: { departmentName?: string | null }): boolean {
+  return (
+    (job.departmentName ?? "").trim().toLowerCase() === "software engineering"
   );
 }
 
