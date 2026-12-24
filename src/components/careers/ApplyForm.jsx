@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  AlertCircle,
   Award,
   Camera,
   Check,
@@ -387,9 +388,17 @@ export default function ApplyForm({ job }) {
   const [resume, setResume] = useState(null);
   const [status, setStatus] = useState({ type: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isCheckingEligibility, setIsCheckingEligibility] = useState(false);
   const photoInputRef = useRef(null);
   const resumeInputRef = useRef(null);
   const formTopRef = useRef(null);
+  const statusRef = useRef(null);
+
+  useEffect(() => {
+    if (status.message) {
+      statusRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [status]);
 
   const photoPreview = useMemo(
     () => (photo ? URL.createObjectURL(photo) : null),
@@ -552,13 +561,55 @@ export default function ApplyForm({ job }) {
     return "";
   }
 
-  function goNext() {
+  async function canApply() {
+    setIsCheckingEligibility(true);
+    try {
+      const response = await fetch("/api/careers/eligibility", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: values.email.trim(),
+          countryCode: values.countryCode,
+          phone: values.phone.replace(/\D/g, ""),
+        }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setStatus({
+          type: "error",
+          message: body.error || "Could not check your details. Please try again.",
+        });
+        return false;
+      }
+      if (!body.allowed) {
+        setStatus({
+          type: "error",
+          title: "You can't apply right now",
+          message: body.message || "You cannot apply for this role right now.",
+        });
+        return false;
+      }
+      return true;
+    } catch {
+      setStatus({
+        type: "error",
+        message: "Could not check your details. Please try again.",
+      });
+      return false;
+    } finally {
+      setIsCheckingEligibility(false);
+    }
+  }
+
+  async function goNext() {
+    if (isCheckingEligibility) return;
     const error = validateStep(step);
     if (error) {
       setStatus({ type: "error", message: error });
       return;
     }
     setStatus({ type: "", message: "" });
+    if (step === 1 && !(await canApply())) return;
     setStep((current) => Math.min(current + 1, STEPS.length));
     scrollToFormTop();
   }
@@ -616,6 +667,14 @@ export default function ApplyForm({ job }) {
       });
       const body = await response.json().catch(() => ({}));
 
+      if (response.status === 409) {
+        setStatus({
+          type: "error",
+          title: "You can't apply right now",
+          message: body.error || "You cannot apply for this role right now.",
+        });
+        return;
+      }
       if (!response.ok || !body.success) {
         throw new Error(
           body.error || "Failed to submit application. Please try again.",
@@ -679,25 +738,7 @@ export default function ApplyForm({ job }) {
           <div className="space-y-4 sm:space-y-5">
             <SectionHeading icon={User} title="1. Personal information" />
 
-            <div className="space-y-2">
-              <FieldLabel icon={Camera} required>
-                Photo
-              </FieldLabel>
-              <p className="text-sm text-muted-foreground">
-                A clear headshot. JPEG, PNG, or WebP, up to 5MB.
-              </p>
-              <FileDropzone
-                id="photo-upload"
-                accept="image/jpeg,image/jpg,image/png,image/webp"
-                file={photo}
-                onChange={handlePhoto}
-                icon={Camera}
-                title="Upload a photo"
-                hint="JPEG, PNG, WebP (Max 5MB)"
-                previewUrl={photoPreview}
-                inputRef={photoInputRef}
-              />
-            </div>
+            
 
             <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
               <div className="space-y-2">
@@ -806,7 +847,28 @@ export default function ApplyForm({ job }) {
                   ))}
                 </select>
               </div>
-            </div>
+          
+
+              <div className="space-y-2 sm:col-span-2">
+              <FieldLabel icon={Camera} required>
+                Photo
+              </FieldLabel>
+              <p className="text-sm text-muted-foreground">
+                A clear headshot. JPEG, PNG, or WebP, up to 5MB.
+              </p>
+              <FileDropzone
+                id="photo-upload"
+                accept="image/jpeg,image/jpg,image/png,image/webp"
+                file={photo}
+                onChange={handlePhoto}
+                icon={Camera}
+                title="Upload a photo"
+                hint="JPEG, PNG, WebP (Max 5MB)"
+                previewUrl={photoPreview}
+                inputRef={photoInputRef}
+              />
+            </div>   
+            </div>         
 
             <div className="space-y-2">
               <FieldLabel icon={MapPin} required>
@@ -1076,16 +1138,27 @@ export default function ApplyForm({ job }) {
         ) : null}
 
         {status.message ? (
-          <p
-            className={`break-words rounded-xl px-3 py-2.5 text-sm leading-5 ${
+          <div
+            ref={statusRef}
+            role={status.type === "success" ? "status" : "alert"}
+            className={`flex scroll-mt-24 items-start gap-3 rounded-xl border-2 px-4 py-3 ${
               status.type === "success"
-                ? "bg-green-50 text-green-700"
-                : "bg-red-50 text-red-700"
+                ? "border-green-300 bg-green-50 text-green-800"
+                : "border-red-300 bg-red-50 text-red-800"
             }`}
-            role="status"
           >
-            {status.message}
-          </p>
+            {status.type === "success" ? (
+              <CircleCheckBig className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+            ) : (
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+            )}
+            <div className="min-w-0">
+              {status.title ? (
+                <p className="text-sm font-semibold sm:text-base">{status.title}</p>
+              ) : null}
+              <p className="break-words text-sm leading-5">{status.message}</p>
+            </div>
+          </div>
         ) : null}
 
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-card/95 p-3 backdrop-blur supports-[backdrop-filter]:bg-card/90 sm:static sm:z-auto sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none sm:supports-[backdrop-filter]:bg-transparent">
@@ -1106,9 +1179,10 @@ export default function ApplyForm({ job }) {
                 <button
                   type="button"
                   onClick={goNext}
-                  className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:h-12 sm:text-base"
+                  disabled={isCheckingEligibility}
+                  className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:h-12 sm:text-base"
                 >
-                  Continue
+                  {isCheckingEligibility ? "Checking..." : "Continue"}
                   <ArrowRight className="h-4 w-4" />
                 </button>
               ) : (

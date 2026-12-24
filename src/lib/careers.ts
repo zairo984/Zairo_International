@@ -154,6 +154,21 @@ export async function submitJobApplication(payload: Record<string, unknown>) {
   return { status: res.status, body };
 }
 
+export async function checkApplicationEligibility(email: string, phone: string) {
+  const res = await fetch(
+    `${ADMINSTRO_API_BASE}/api/job-application/eligibility`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, phone }),
+      cache: "no-store",
+    },
+  );
+
+  const body = await res.json().catch(() => ({}));
+  return { status: res.status, body };
+}
+
 export const applyUrl = (slug: string) =>
   `${ADMINSTRO_API_BASE}/careers/${slug}`;
 
